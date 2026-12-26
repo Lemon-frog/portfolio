@@ -1,16 +1,1205 @@
 ---
+// ============================================================
+//  EDIT YOUR CONTENT HERE. The page below is built from this.
+//
+//  Anything that starts with "TODO" is a placeholder:
+//   - projects, certifications and timeline entries that are still
+//     TODO are HIDDEN automatically, so nothing half-finished shows.
+//   - just replace the TODO text with your real info and it appears.
+// ============================================================
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+// true when a value is empty or still a placeholder
+const todo = (s?: string) => !s || s.trim().startsWith("TODO");
+
+const profile = {
+  name: "Jose Victor Siong", 
+  githubHandle: "Lemon-frog",
+  role: "IT student building web and software systems",
+  tagline: "Web, Java and C developer.",
+  
+  availability: "Open to internship, OJT, and Commission opportunities", 
+  email: "josevictorsiong96@gmail.com", 
+  github: "https://github.com/Lemon-frog",
+  linkedin: "https://www.linkedin.com/in/jose-victor-siong-93931038a?utm_source=share_via&utm_content=profile&utm_medium=member_android", 
+  cv: `${base}/resume.pdf`, // put resume.pdf in the /public folder
+  siteUrl: "https://lemon-frog.github.io/portfolio/",
+  formEndpoint: "https://formspree.io/f/maejqonq",
+};
+
+const about = [
+  "I'm a third-year IT student who builds practical web and software systems, balancing clean logic, a modern interface and real-world usability.",
+  "Most of my work so far is full-stack web apps in PHP and MySQL, plus desktop projects in Java and C. I like taking a project from idea to a working demo, and I'm now learning modern frameworks to build faster and cleaner.",
+  "I start by understanding a system's requirements and planning a practical solution. I enjoy working in small, consistent teams and asking questions early.",
+];
+
+// Shown under About. Edit freely.
+const currentlyLearning = ["Cyber Security Fundamentals"];
+
+interface Project {
+  title: string;
+  category: "web" | "java" | "c" | "other";
+  status: "Live" | "Completed" | "In progress";
+  featured?: boolean;
+  summary: string;
+  details: string;
+  challenge?: string; 
+  learned?: string; 
+  image?: string; 
+  imageAlt?: string;
+  tech: string[];
+  repo?: string;
+  live?: string;
+}
+
+const allProjects: Project[] = [
+  {
+    title: "StockTrail",
+    category: "web",
+    status: "Completed",
+    featured: true,
+    summary: "Lightweight PHP inventory management with stock movement reports.",
+    details: "Built a PHP/MySQL inventory system with 5 functions: product management, category management, stock-movement tracking, low-stock alerts, and reporting.",
+    challenge: "Designing clear stock workflows and keeping inventory totals consistent across product movements.",
+    learned: "Delivered 5 inventory functions in one system, from catalog management to stock reports.",
+    image: `${base}/Stocktrail_Screenshot.png`,
+    imageAlt: "Screenshot of StockTrail inventory management system",
+    tech: ["PHP", "MySQL", "HTML", "CSS"],
+    repo: "https://github.com/Lemon-frog/StockTrail",
+  },
+  {
+    title: "BookIT",
+    category: "java",
+    status: "Completed",
+    summary: "Java library management system with QR attendance and reservations.",
+    details: "Built a Java desktop library system for TESDA programming with 5 functions: QR attendance, book loans, reservations, fines, and an admin dashboard.",
+    challenge: "Implementing QR-code generation and scanning, then coordinating reservations and fines within a desktop app.",
+    learned: "Shipped a Java Swing library system with 5 core functions, including QR attendance and admin tools.",
+    image: `${base}/BookIT_Screenshot.jpg`,
+    imageAlt: "Screenshot of BookIT library management system",
+    tech: ["Java", "QR", "Desktop"],
+    repo: "https://github.com/Lemon-frog/BookIT",
+  },
+  {
+    title: "Mars Outpost",
+    category: "web",
+    status: "Live",
+    summary: "Browser-based resource-management game set on Mars.",
+    details: "A kid-friendly Mars mission game where players balance power across base systems, protect the crew from radiation and storms, complete emergencies and quizzes, and survive 20 sols.",
+    challenge: "Managing mission-state changes, timed emergencies, persistent saves, and a responsive interface with a small vanilla web stack.",
+    learned: "Built a 20-sol browser game with resource management, timed emergencies, persistent saves, and reduced-motion support.",
+    tech: ["JavaScript", "HTML5", "CSS3", "SVG", "localStorage"],
+    image: `${base}/Mars Outpost_Screenshot.jpg`,
+    imageAlt: "Screenshot of Mars Outpost browser game",
+    repo: "https://github.com/Lemon-frog/Nasa_Trainer",
+    live: "https://lemon-frog.github.io/Nasa_Trainer/",
+  },
+  {
+    title: "Digital Courting",
+    category: "web",
+    status: "Live",
+    summary: "An interactive illustrated digital love letter.",
+    details: "A handcrafted digital love letter told through illustrated scenes, gentle animation, poetry, and music.",
+    challenge: "Sequencing GSAP animations and adapting the storybook layout for different screen sizes.",
+    learned: "Built an illustrated, animated story with sequenced scenes, poetry, and music.",
+    image: `${base}/DigitalCourting_Screenshot.png`,
+    imageAlt: "Screenshot of Digital Courting digital love letter",
+    tech: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/Lemon-frog/DIgital-Courting",
+    live: "https://digital-courting.vercel.app/",
+  },
+  {
+    title: "JobQuest",
+    category: "web",
+    status: "Completed",
+    summary: "Student application platform with applicant tracking.",
+    details: "A web-based student application platform built with PHP and MySQL for streamlined applicant tracking and database management.",
+    challenge: "Designing a user-friendly interface for managing student applications and tracking their progress.",
+    learned: "Implemented student application tracking with a PHP backend and MySQL database.",
+    tech: ["PHP", "MySQL", "HTML", "CSS"],
+    image: `${base}/JobQuest_Screenshot.png`,
+    imageAlt: "Screenshot of JobQuest student application platform",
+    repo: "https://github.com/Lemon-frog/JobQuest",
+  },
+  {
+    title: "Froglabs Inc.",
+    category: "web",
+    status: "Completed",
+    summary: "Frog-themed PHP and MySQL e-commerce application.",
+    details: "Built a PHP/MySQL storefront with 4 features: authentication, a shopping cart, checkout, and a light/dark theme toggle.",
+    challenge: "Building a responsive e-commerce site with dynamic content and user authentication.",
+    learned: "Delivered authentication, cart and checkout flows, and theme switching in one e-commerce app.",
+    image: `${base}/FroglabsInc_Screenshot.png`,
+    imageAlt: "Screenshot of Froglabs Inc. e-commerce site",
+    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    repo: "https://github.com/Lemon-frog/Froglabs-Inc.",
+  },
+  {
+    title: "Bogart Bites",
+    category: "web",
+    status: "Completed",
+    summary: "Dynamic restaurant ordering and order display system.",
+    details: "Built a PHP/MySQL school project supporting 2 restaurant workflows: table ordering and order display.",
+    challenge: "Designing a clear flow for table orders and order displays.",
+    learned: "Connected table-order entry with an order-display workflow using PHP and MySQL.",
+    image: `${base}/BogartBites.png`,
+    imageAlt: "Screenshot of Bogart Bites restaurant ordering system",
+    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    repo: "https://github.com/Lemon-frog/Bogart-Bites",
+  },
+  {
+    title: "Genesis Pod",
+    category: "web",
+    status: "Live",
+    summary: "All-in-one medical cradle concept showcase.",
+    details: "A product showcase presenting an all-in-one medical cradle concept and its intended benefits for newborn care.",
+    challenge: "Creating a visually appealing and informative product showcase that effectively communicates the cradle's benefits.",
+    learned: "Created a product-focused landing page that presents the cradle concept and its benefits.",
+    image: `${base}/GenesisPod_Screenshot.png`,
+    imageAlt: "Screenshot of Genesis Pod product showcase", 
+    tech: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/Lemon-frog/Genesis-Pod",
+    live: "https://lemon-frog.github.io/Genesis-Pod/",
+  },
+  {
+    title: "Kero-Kero",
+    category: "web",
+    status: "Live",
+    summary: "Cozy promotional landing page for a frog plush.",
+    details: "A playful promotional landing page featuring smooth animations, interactive buttons, and a soft green visual style.",
+    challenge: "Designing a user-friendly interface that effectively promotes the frog plush while maintaining a cohesive visual style.",
+    learned: "Added animated transitions and interactive buttons to a frog-plush landing page.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: `${base}/Kero-Kero_Screenshot.png`,
+    imageAlt: "Screenshot of Kero-Kero promotional landing page",
+    repo: "https://github.com/Lemon-frog/Kero-Kero",
+    live: "https://lemon-frog.github.io/Kero-Kero/",
+  },
+  {
+    title: "Rock-Paper-Scissors + Fire",
+    category: "java",
+    status: "Completed",
+    summary: "Java Swing game with an added Fire mechanic.",
+    details: "Built a Java Swing game with 4 moves: Rock, Paper, Scissors, and Fire.",
+    challenge: "Implementing the Fire mechanic and ensuring balanced gameplay with the new move.",
+    learned: "Added a fourth move to the classic three-move game and implemented it in a Swing interface.",
+    tech: ["Java", "Swing"],
+    repo: "https://github.com/Lemon-frog/Rock-Paper-Scissors-Fire.",
+  },
+];
+
+// Unfinished projects (summary still TODO) are hidden from the page.
+const projects = allProjects.filter((p) => !todo(p.summary));
+// Featured project first, then the rest in the order written above.
+projects.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+
+const categoryLabels: Record<string, string> = { web: "Web", java: "Java", c: "C", other: "Other" };
+const categories = [...new Set(projects.map((p) => p.category))];
+
+const skills = [
+  { group: "Frontend", note: "Responsive layouts, DOM scripting, forms and validation.", items: ["HTML", "CSS", "JavaScript", "TypeScript"] },
+  { group: "Backend and data", note: "Authentication, sessions, CRUD, relational schemas, and database management.", items: ["PHP", "MySQL", "MySQL Workbench", "XAMPP"] },
+  { group: "Languages", note: "Desktop apps and console programs.", items: ["Java", "C"] }, 
+  { group: "Tools", note: "Version control and local dev environments.", items: ["Git and GitHub", "VS Code", "Apache NetBeans", "Dev-C++", "Cisco Packet Tracer", "Vercel"] },
+  { group: "Frameworks", note: "Building modern web applications.", items: ["Bootstrap", "Vanilla.js", "Tailwind CSS","Astro"] },
+];
+
+const education = [
+  { when: "Now", title: "BS Information Technology, 3rd year", where: "Bicol University" },
+  { when: "2026", title: "TESDA Programming (Java) NCIII", where: "NRG Info-Tech Institute INC.", note: "Built a Java desktop library system with QR attendance, book loans, reservations, fines, and admin tools." },
+  { when: "2025", title: "BS Information Technology, 2nd year", where: "Bicol University" },
+  { when: "2024", title: "BS Information Technology, 1st year", where: "Bicol University" },
+];
+const visibleEducation = education.filter((e) => !todo(e.title));
+
+const experience = [
+  { when: "2026", title: "Web Development Intern", where: "RLWEB Corporation", note: "Built a web based inventory management system and a localwp CRM plugin."},
+];
+const visibleExperience = experience.filter((e) => !todo(e.title));
+
+const activities = [
+  { when: "2026", title: "NASA Space Apps Challenge", where: "NASA Space Apps - Legazpi City", note: "Built a browser game where players manage base systems and survive 20 sols. Ranked 2nd in our category." },
+  { when: "2025", title: "College of Science Student Council Representative", where: "Bicol University", note: "Represented the College of Science and developed PHP and Bootstrap web applications." },
+  { when: "2024", title: "Junior Councilor", where: "Circle of Unified Information Technology Students (CircUITS)", note: "Served as a junior councilor and developed C programs." },
+];
+const visibleActivities = activities.filter((a) => !todo(a.title));
+
+const certifications = [
+  { title: "TODO: certification name", issuer: "TODO: issuing organization", certificate: "", date: "TODO: year or In progress", link: "" },
+  { title: "Programming (Java) NCIII", issuer: "TESDA", certificate: "In progress", date: "September 14 - October 30, 2026", link: "" },
+  { title: "Galactic Problem Solver", issuer: "National Aeronautics and Space Administration (NASA)", certificate: "Completed", date: "November 14-15, 2026", link: `${base}/NASA_Certificate.png` },
+];
+const visibleCerts = certifications.filter((c) => !todo(c.title));
+
+// Even one or two short lines from a professor, classmate or teammate help.
+// The section only shows when this has entries. Example:
+// { quote: "Reliable and quick to learn.", name: "Full Name", role: "Professor, Your School" },
+const testimonials: { quote: string; name: string; role: string }[] = [];
+
+const hasLinkedIn = !profile.linkedin.includes("your-handle");
+const hasForm = !todo(profile.formEndpoint) && !profile.formEndpoint.includes("your-form-id");
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: profile.siteUrl,
+  jobTitle: "IT student and web developer",
+  sameAs: [profile.github, ...(hasLinkedIn ? [profile.linkedin] : [])],
+};
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1614" />
+    <title>{profile.name} | Portfolio</title>
+    <meta name="description" content={`${profile.name}, IT student specializing in web, Java, and C development. Projects, skills and experience.`} />
+    <link rel="canonical" href={profile.siteUrl} />
+
+    <!-- Link previews (LinkedIn, Messenger, Discord). Needs public/preview.png at 1200x630. -->
+    <meta property="og:title" content={`${profile.name} | Portfolio`} />
+    <meta property="og:description" content="IT student specializing in web, Java, and C development." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={profile.siteUrl} />
+    <meta property="og:image" content={`${profile.siteUrl}preview.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, IT student and developer`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${profile.name} | Portfolio`} />
+    <meta name="twitter:description" content="IT student specializing in web, Java, and C development." />
+    <meta name="twitter:image" content={`${profile.siteUrl}preview.png`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    {/* Analytics (optional). Sign up at plausible.io or umami.is, then uncomment and edit:
+    <script defer data-domain="lemon-frog.github.io" src="https://plausible.io/js/script.js"></script>
+    */}
+  </head>
+
+  <body>
+    <a class="skip" href="#projects">Skip to projects</a>
+
+    <div class="window">
+    <header class="titlebar">
+      <div class="lights" aria-hidden="true">
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+      <a class="brand" href="#top" aria-label="Back to top">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="32" cy="40" rx="24" ry="16" fill="#22c55e" />
+          <circle cx="20" cy="25" r="10" fill="#22c55e" />
+          <circle cx="44" cy="25" r="10" fill="#22c55e" />
+          <circle cx="20" cy="25" r="6.5" fill="#fff" />
+          <circle cx="44" cy="25" r="6.5" fill="#fff" />
+          <circle cx="21" cy="26" r="3.2" fill="#052e16" />
+          <circle cx="45" cy="26" r="3.2" fill="#052e16" />
+          <path d="M18 41 Q32 51 46 41" fill="none" stroke="#052e16" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span>{profile.name.toLowerCase().replace(/\s+/g, "-")}</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-text">
+          {profile.availability && (
+            <p class="badge"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
+          )}
+          <h1>{profile.name}</h1>
+          <p class="role">{profile.role}</p>
+          <p class="tagline">{profile.tagline}</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn ghost" href={profile.cv} download>Download CV</a>
+          </div>
+        </div>
+
+        <div class="pond">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="ring r3"></span>
+          <div class="pad"></div>
+          <button class="frog" id="frog" type="button" aria-label="Make the frog hop and catch the fly">
+            <svg class="frog-svg" viewBox="0 0 200 170" aria-hidden="true">
+              <defs>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4ade80" />
+                  <stop offset="1" stop-color="#16a34a" />
+                </linearGradient>
+              </defs>
+
+              <ellipse class="shadow" cx="100" cy="160" rx="62" ry="7" fill="rgba(0,0,0,.35)" />
+
+              <g class="frog-body">
+                <!-- back legs -->
+                <path d="M46 116 C20 116 12 150 34 156 L72 156 C76 140 66 122 46 116Z" fill="#15803d" />
+                <path d="M154 116 C180 116 188 150 166 156 L128 156 C124 140 134 122 154 116Z" fill="#15803d" />
+                <!-- body and belly -->
+                <ellipse cx="100" cy="120" rx="58" ry="40" fill="url(#skin)" />
+                <ellipse cx="100" cy="132" rx="36" ry="26" fill="#bbf7d0" />
+                <!-- front feet -->
+                <ellipse cx="74" cy="155" rx="15" ry="6" fill="#22c55e" />
+                <ellipse cx="126" cy="155" rx="15" ry="6" fill="#22c55e" />
+                <!-- head -->
+                <ellipse cx="100" cy="86" rx="54" ry="34" fill="url(#skin)" />
+                <!-- throat (breathing) -->
+                <ellipse class="throat" cx="100" cy="108" rx="17" ry="9" fill="#86efac" />
+                <!-- eye bumps -->
+                <circle cx="68" cy="58" r="21" fill="#22c55e" />
+                <circle cx="132" cy="58" r="21" fill="#22c55e" />
+                <!-- eyes -->
+                <circle cx="68" cy="57" r="14" fill="#fff" />
+                <circle cx="132" cy="57" r="14" fill="#fff" />
+                <g class="pupil">
+                  <circle cx="68" cy="58" r="7" fill="#052e16" />
+                  <circle cx="70.5" cy="55" r="2.3" fill="#fff" />
+                </g>
+                <g class="pupil">
+                  <circle cx="132" cy="58" r="7" fill="#052e16" />
+                  <circle cx="134.5" cy="55" r="2.3" fill="#fff" />
+                </g>
+                <!-- eyelids (blink) -->
+                <ellipse class="lid" cx="68" cy="57" rx="15.5" ry="15" fill="#22c55e" />
+                <ellipse class="lid" cx="132" cy="57" rx="15.5" ry="15" fill="#22c55e" />
+                <!-- face -->
+                <circle cx="93" cy="80" r="1.8" fill="#052e16" opacity=".7" />
+                <circle cx="107" cy="80" r="1.8" fill="#052e16" opacity=".7" />
+                <circle cx="58" cy="98" r="7" fill="#fda4af" opacity=".55" />
+                <circle cx="142" cy="98" r="7" fill="#fda4af" opacity=".55" />
+                <path d="M66 94 Q100 112 134 94" fill="none" stroke="#052e16" stroke-width="3" stroke-linecap="round" />
+                <!-- tongue (shoots on click) -->
+                <path class="tongue" d="M100 101 Q150 72 176 30" pathLength="1" fill="none" stroke="#fb7185" stroke-width="6" stroke-linecap="round" />
+              </g>
+
+              <!-- fly -->
+              <g class="fly">
+                <g class="fly-buzz">
+                  <ellipse cx="170" cy="22" rx="7" ry="4.5" fill="#ffffff" opacity=".55" />
+                  <ellipse cx="182" cy="22" rx="7" ry="4.5" fill="#ffffff" opacity=".55" />
+                  <ellipse cx="176" cy="30" rx="4.5" ry="5.5" fill="#0f172a" />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <h2>About me</h2>
+        <div class="about">
+          {about.filter((p) => !todo(p)).map((p) => <p>{p}</p>)}
+        </div>
+        {currentlyLearning.length > 0 && (
+          <div class="learning">
+            <span class="learning-label">Currently learning</span>
+            <ul class="tags">
+              {currentlyLearning.filter((t) => !todo(t)).map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <h2>Projects Built and Shipped</h2>
+        {categories.length > 1 && (
+          <div class="project-toolbar">
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+              {categories.map((c) => (
+                <button class="chip-btn" data-filter={c} aria-pressed="false">{categoryLabels[c] ?? c}</button>
+              ))}
+            </div>
+            <div class="project-arrows" aria-label="Scroll projects">
+              <button type="button" class="project-arrow" data-scroll-projects="-1" aria-label="Previous projects">&larr;</button>
+              <button type="button" class="project-arrow" data-scroll-projects="1" aria-label="Next projects">&rarr;</button>
+            </div>
+          </div>
+        )}
+
+        <div class="project-scroller" id="project-scroller">
+          <ul class="project-grid">
+            {projects.map((p, i) => (
+              <li data-category={p.category} class:list={[{ featured: p.featured }]}>
+                <button class="project" type="button" data-index={i}>
+                  {p.image && (
+                    <span class="image-frame is-loading">
+                      <img class="project-img" src={p.image} alt={p.imageAlt ?? `${p.title} screenshot`} loading="lazy" />
+                    </span>
+                  )}
+                  <span class="project-head">
+                    <span class="project-title">{p.title}</span>
+                    <span class:list={["status", p.status.toLowerCase().replace(/\s+/g, "-")]}>{p.status}</span>
+                  </span>
+                  {p.featured && <span class="featured-label">Featured project</span>}
+                  <span class="project-summary">{p.summary}</span>
+                  <span class="tags">
+                    {p.tech.map((t) => <span class="tag">{t}</span>)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <script type="application/json" id="projects-data" set:html={JSON.stringify(projects)} />
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section">
+        <h2>Skills and tools</h2>
+        <div class="skills">
+          {skills.map((s) => (
+            <div class="skill-group">
+              <h3>{s.group}</h3>
+              <p class="skill-note">{s.note}</p>
+              <ul class="tags">
+                {s.items.map((i) => <li class="tag">{i}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          {visibleExperience.map((e) => (
+            <li>
+              {!todo(e.when) && <span class="when">{e.when}</span>}
+              <strong>{e.title}</strong>
+              {!todo(e.where) && <span class="where">{e.where}</span>}
+              {!todo(e.note) && <p>{e.note}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- JOURNEY -->
+      <section id="journey" class="section">
+        <h2>Journey</h2>
+        <div class:list={["journey", { single: visibleCerts.length === 0 }]}>
+          <div>
+            <h3>Education</h3>
+            <ol class="timeline">
+              {visibleEducation.map((e) => (
+                <li>
+                  {!todo(e.when) && <span class="when">{e.when}</span>}
+                  <strong>{e.title}</strong>
+                  {!todo(e.where) && <span class="where">{e.where}</span>}
+                  {!todo(e.note) && <p>{e.note}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+          {visibleCerts.length > 0 && (
+            <div>
+              <h3>Certifications</h3>
+              <ul class="certs">
+                {visibleCerts.map((c) => (
+                  <li>
+                    <strong>
+                      {c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer">{c.title}</a> : c.title}
+                    </strong>
+                    {!todo(c.issuer) && <span class="where">{c.issuer}</span>}
+                    {!todo(c.date) && <span class="when">{c.date}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        {visibleActivities.length > 0 && (
+          <div class="journey-activities">
+            <h3>Leadership &amp; extracurricular activities</h3>
+            <ol class="timeline">
+              {visibleActivities.map((a) => (
+                <li>
+                  {!todo(a.when) && <span class="when">{a.when}</span>}
+                  <strong>{a.title}</strong>
+                  {!todo(a.where) && <span class="where">{a.where}</span>}
+                  {!todo(a.note) && <p>{a.note}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </section>
+
+      <!-- TESTIMONIALS (only shown when you add some above) -->
+      {testimonials.length > 0 && (
+        <section id="testimonials" class="section">
+          <h2>What people say</h2>
+          <div class="quotes">
+            {testimonials.map((t) => (
+              <figure class="quote">
+                <blockquote>“{t.quote}”</blockquote>
+                <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact">
+        <h2>Get in touch</h2>
+        <p>Have a project, an opportunity, or a question about my work? Send me a message.</p>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+
+        {hasForm && (
+          <form id="contact-form" class="form" action={profile.formEndpoint} method="POST">
+            <div class="row">
+              <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+              <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            </div>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            <button class="btn primary" type="submit">Send message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        )}
+
+        <p class="social">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          {hasLinkedIn && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+          <a href={profile.cv} download>CV (PDF)</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>© {new Date().getFullYear()} {profile.name}. Built with Astro.</footer>
+    </div>
+
+    <a class="to-top" id="to-top" href="#top" aria-label="Back to top" hidden>↑</a>
+
+    <!-- PROJECT DETAILS -->
+    <dialog id="project-dialog" aria-labelledby="dlg-title">
+      <button class="dlg-close" type="button" aria-label="Close">&times;</button>
+      <span id="dlg-image-frame" class="image-frame dlg-image-frame is-loading" hidden>
+        <img id="dlg-img" class="dlg-img" alt="" />
+      </span>
+      <h3 id="dlg-title"></h3>
+      <p id="dlg-status" class="dlg-status"></p>
+      <p id="dlg-details"></p>
+      <div id="dlg-sections"></div>
+      <ul class="tags" id="dlg-tech"></ul>
+      <div class="actions" id="dlg-links"></div>
+    </dialog>
+
+    <script>
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ---- Pond ripples (hero click / frog click) ----
+      const hero = document.querySelector(".hero") as HTMLElement;
+      const frog = document.getElementById("frog") as HTMLButtonElement;
+
+      function ripple(x: number, y: number, size: number) {
+        if (reduce) return;
+        const el = document.createElement("span");
+        el.className = "click-ring";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--size", size + "px");
+        hero.appendChild(el);
+        el.addEventListener("animationend", () => el.remove());
+      }
+
+      hero.addEventListener("pointerdown", (e) => {
+        if ((e.target as HTMLElement).closest("a, button")) return;
+        const r = hero.getBoundingClientRect();
+        ripple(e.clientX - r.left, e.clientY - r.top, 220);
+      });
+
+      const svgEl = frog.querySelector(".frog-svg") as SVGElement;
+      const body = frog.querySelector(".frog-body") as SVGGElement;
+      const pupils = frog.querySelectorAll<SVGGElement>(".pupil");
+
+      frog.addEventListener("click", () => {
+        const h = hero.getBoundingClientRect();
+        const f = frog.getBoundingClientRect();
+        ripple(f.left - h.left + f.width / 2, f.top - h.top + f.height * 0.8, 320);
+        if (reduce) return;
+
+        body.animate(
+          [
+            { transform: "translateY(0)" },
+            { transform: "translateY(-30px) rotate(-5deg)", offset: 0.4 },
+            { transform: "translateY(0) scale(1.07, 0.93)", offset: 0.75 },
+            { transform: "translateY(0)" },
+          ],
+          { duration: 700, easing: "cubic-bezier(.3,0,.3,1)" }
+        );
+
+        svgEl.classList.remove("flick");
+        void svgEl.getBoundingClientRect(); // restart the tongue animation
+        svgEl.classList.add("flick");
+      });
+      svgEl.addEventListener("animationend", (e) => {
+        if ((e as AnimationEvent).animationName === "fly-eaten") svgEl.classList.remove("flick");
+      });
+
+      // Eyes follow the pointer
+      if (!reduce) {
+        let raf = 0;
+        window.addEventListener("pointermove", (e) => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            const r = frog.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height * 0.35);
+            const len = Math.hypot(dx, dy) || 1;
+            const k = Math.min(1, len / 250) * 4.5;
+            const x = (dx / len) * k;
+            const y = (dy / len) * k;
+            pupils.forEach((p) => (p.style.transform = `translate(${x}px, ${y}px)`));
+          });
+        });
+      }
+
+      // ---- Project filter ----
+      const buttons = document.querySelectorAll<HTMLButtonElement>(".chip-btn");
+      const items = document.querySelectorAll<HTMLElement>(".project-grid li");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          items.forEach((li) => {
+            li.hidden = filter !== "all" && li.dataset.category !== filter;
+          });
+          scroller.scrollTo({ left: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+      });
+
+      const scroller = document.getElementById("project-scroller") as HTMLElement;
+      document.querySelectorAll<HTMLButtonElement>("[data-scroll-projects]").forEach((arrow) => {
+        arrow.addEventListener("click", () => {
+          const direction = Number(arrow.dataset.scrollProjects);
+          scroller.scrollBy({
+            left: direction * Math.min(scroller.clientWidth * 0.8, 760),
+            behavior: reduce ? "auto" : "smooth",
+          });
+        });
+      });
+
+      // ---- Broken images fall back gracefully ----
+      function trackImageLoading(img: HTMLImageElement, onBroken: () => void) {
+        const frame = img.closest(".image-frame");
+        const onLoad = () => frame?.classList.remove("is-loading");
+        const onError = () => onBroken();
+
+        if (img.complete) {
+          if (img.naturalWidth === 0) onError();
+          else onLoad();
+        } else {
+          img.addEventListener("load", onLoad, { once: true });
+          img.addEventListener("error", onError, { once: true });
+        }
+      }
+      document.querySelectorAll<HTMLImageElement>(".project-img").forEach((img) => {
+        trackImageLoading(img, () => img.closest(".image-frame")?.remove());
+      });
+
+      // ---- Project dialog ----
+      const data = JSON.parse(document.getElementById("projects-data")!.textContent || "[]");
+      const dlg = document.getElementById("project-dialog") as HTMLDialogElement;
+      const dImg = document.getElementById("dlg-img") as HTMLImageElement;
+      const dImgFrame = document.getElementById("dlg-image-frame") as HTMLElement;
+      const dTitle = document.getElementById("dlg-title")!;
+      const dStatus = document.getElementById("dlg-status")!;
+      const dDetails = document.getElementById("dlg-details")!;
+      const dSections = document.getElementById("dlg-sections")!;
+      const dTech = document.getElementById("dlg-tech")!;
+      const dLinks = document.getElementById("dlg-links")!;
+      let lastCard: HTMLElement | null = null;
+
+      const isTodo = (s?: string) => !s || s.trim().startsWith("TODO");
+
+      function addLink(label: string, href: string, primary: boolean) {
+        const a = document.createElement("a");
+        a.className = "btn " + (primary ? "primary" : "ghost");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = label;
+        dLinks.appendChild(a);
+      }
+
+      function addSection(label: string, text?: string) {
+        if (isTodo(text)) return;
+        const wrap = document.createElement("div");
+        wrap.className = "dlg-section";
+        const h = document.createElement("h4");
+        h.textContent = label;
+        const p = document.createElement("p");
+        p.textContent = text as string;
+        wrap.append(h, p);
+        dSections.appendChild(wrap);
+      }
+
+      document.querySelectorAll<HTMLButtonElement>(".project").forEach((card) => {
+        card.addEventListener("click", () => {
+          lastCard = card;
+          const p = data[Number(card.dataset.index)];
+          dTitle.textContent = p.title;
+          dStatus.textContent = p.status;
+          dDetails.textContent = p.details;
+
+          if (p.image) {
+            dImg.alt = p.imageAlt || `${p.title} screenshot`;
+            dImgFrame.hidden = false;
+            dImgFrame.classList.add("is-loading");
+            dImg.onload = () => dImgFrame.classList.remove("is-loading");
+            dImg.onerror = () => {
+              dImgFrame.hidden = true;
+              dImgFrame.classList.remove("is-loading");
+            };
+            dImg.src = p.image;
+            if (dImg.complete) {
+              if (dImg.naturalWidth === 0) {
+                dImgFrame.hidden = true;
+                dImgFrame.classList.remove("is-loading");
+              } else {
+                dImgFrame.classList.remove("is-loading");
+              }
+            }
+          } else {
+            dImgFrame.hidden = true;
+            dImg.onload = null;
+            dImg.onerror = null;
+            dImg.removeAttribute("src");
+          }
+
+          dSections.replaceChildren();
+          addSection("The challenge", p.challenge);
+          addSection("What I learned", p.learned);
+
+          dTech.replaceChildren(
+            ...p.tech.map((t: string) => {
+              const li = document.createElement("li");
+              li.className = "tag";
+              li.textContent = t;
+              return li;
+            })
+          );
+          dLinks.replaceChildren();
+          if (p.live) addLink("Open live site", p.live, true);
+          if (p.repo) addLink("View on GitHub", p.repo, !p.live);
+          dlg.showModal();
+        });
+      });
+
+      dlg.querySelector(".dlg-close")!.addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close(); // click on backdrop
+      });
+      // Return focus to the card that opened the dialog (keyboard and screen reader friendly)
+      dlg.addEventListener("close", () => lastCard?.focus());
+
+      // ---- Active section highlight in the nav ----
+      const navLinks = document.querySelectorAll<HTMLAnchorElement>(".titlebar nav a");
+      const sectionEls = [...navLinks]
+        .map((a) => document.querySelector<HTMLElement>(a.getAttribute("href") || ""))
+        .filter((el): el is HTMLElement => !!el);
+      if ("IntersectionObserver" in window) {
+        const spy = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((a) => {
+                if (a.getAttribute("href") === "#" + entry.target.id) a.setAttribute("aria-current", "true");
+                else a.removeAttribute("aria-current");
+              });
+            });
+          },
+          { rootMargin: "-40% 0px -55% 0px" }
+        );
+        sectionEls.forEach((el) => spy.observe(el));
+      }
+
+      // ---- Back to top button ----
+      const toTop = document.getElementById("to-top") as HTMLAnchorElement;
+      function updateToTop() {
+        toTop.hidden = window.scrollY < 700;
+      }
+      window.addEventListener("scroll", updateToTop, { passive: true });
+      updateToTop();
+
+      // ---- Contact form (Formspree) ----
+      const form = document.getElementById("contact-form") as HTMLFormElement | null;
+      if (form) {
+        const status = document.getElementById("form-status") as HTMLElement;
+        const submit = form.querySelector("button[type=submit]") as HTMLButtonElement;
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          status.textContent = "Sending...";
+          submit.disabled = true;
+          try {
+            const res = await fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" },
+            });
+            if (!res.ok) throw new Error("Request failed");
+            form.reset();
+            status.textContent = "Thanks! Your message was sent.";
+          } catch {
+            status.textContent = "Something went wrong. Please email me directly instead.";
+          } finally {
+            submit.disabled = false;
+          }
+        });
+      }
+    </script>
+  </body>
 </html>
+
+<style is:global>
+  :root {
+    --pond: #0a1614;
+    --water: #10241f;
+    --edge: #1e3a33;
+    --text: #e6efe9;
+    --muted: #93aaa0;
+    --lily: #22c55e;
+    --lily-deep: #15803d;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(45, 212, 191, 0.14), transparent 50%),
+      radial-gradient(ellipse at 10% 100%, rgba(34, 197, 94, 0.16), transparent 50%),
+      #050d0b;
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.65;
+    padding: clamp(0.5rem, 3vw, 2.5rem) clamp(0.5rem, 2vw, 1.5rem) 3rem;
+  }
+
+  /* macOS-style window */
+  .window {
+    width: min(1180px, 100%);
+    margin-inline: auto;
+    border: 1px solid #2a4a42;
+    border-radius: 12px;
+    overflow: clip;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(34, 197, 94, 0.12), transparent 45%),
+      var(--pond);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 40px 90px rgba(0, 0, 0, 0.65);
+  }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--lily); outline-offset: 3px; border-radius: 6px; }
+
+  .skip { position: absolute; left: -999px; background: var(--lily); color: #04210f; padding: 0.5rem 1rem; z-index: 50; }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  /* TITLE BAR */
+  .titlebar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    padding: 0.7rem 1rem;
+    background: rgba(22, 44, 39, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  }
+  .lights { display: flex; gap: 8px; }
+  .light {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    display: grid; place-items: center;
+    font: 700 10px/1 system-ui, sans-serif; color: rgba(0, 0, 0, 0.6);
+  }
+  .red { background: #ff5f57; }
+  .yellow { background: #febc2e; }
+  .green { background: #28c840; }
+  .lights:hover .red::after { content: "×"; }
+  .lights:hover .yellow::after { content: "−"; }
+  .lights:hover .green::after { content: "+"; }
+
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 0.92rem var(--display); color: var(--muted); text-decoration: none; }
+  .brand:hover { color: var(--text); }
+  .brand-icon { width: 24px; height: 24px; }
+  .titlebar nav { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-left: auto; }
+  .titlebar nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.92rem; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+  .titlebar nav a:hover { color: var(--lily); }
+  .titlebar nav a[aria-current="true"] { color: var(--lily); border-bottom-color: var(--lily); }
+
+  /* LAYOUT */
+  .section, .hero, footer { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+  .section { padding: 4.5rem 0 1rem; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1.6rem; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+
+  /* HERO */
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2rem;
+    min-height: min(80vh, 640px); padding: 3rem 0;
+    position: relative; overflow-x: clip;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); font-weight: 800; letter-spacing: -0.02em; color: var(--lily); }
+  .role { font-size: clamp(1.15rem, 2.4vw, 1.5rem); margin-top: 0.8rem; font-weight: 500; }
+  .tagline { color: var(--muted); margin-top: 0.3rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1rem;
+    padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+    background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lily); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+
+  .btn {
+    display: inline-flex; align-items: center; padding: 0.7rem 1.4rem; border-radius: 999px;
+    font: inherit; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform 0.2s, background 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .btn.primary { background: var(--lily); color: #04210f; }
+  .btn.primary:hover { background: #4ade80; }
+  .btn.ghost { border-color: var(--edge); background: var(--water); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--lily); }
+
+  /* Pond: the one memorable moment */
+  .pond { position: relative; aspect-ratio: 1; width: min(340px, 80%); margin-inline: auto; display: grid; place-items: center; }
+  .pad {
+    position: absolute; inset: 14%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #4ade80, var(--lily-deep) 70%);
+    -webkit-mask: conic-gradient(from 95deg, transparent 0 26deg, #000 0);
+            mask: conic-gradient(from 95deg, transparent 0 26deg, #000 0);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+  .frog {
+    position: relative; z-index: 2; background: none; border: 0; cursor: pointer;
+    width: 66%; margin-top: 6%; line-height: 0;
+  }
+  .frog-svg { width: 100%; height: auto; overflow: visible; display: block; }
+  .frog-body { transform-box: fill-box; transform-origin: 50% 100%; animation: hop-intro 0.9s 0.5s cubic-bezier(0.3, 0, 0.3, 1) both; }
+  .pupil { transition: transform 0.12s ease-out; }
+  .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: blink 5s infinite; }
+  .throat { transform-box: fill-box; transform-origin: 50% 0; animation: breathe 2.6s ease-in-out infinite; }
+  .tongue { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .fly { animation: none; }
+  .fly-buzz { transform-box: fill-box; transform-origin: center; animation: buzz 2.4s ease-in-out infinite; }
+  .frog-svg.flick .tongue { animation: flick 0.7s ease-out both; }
+  .frog-svg.flick .fly { animation: fly-eaten 2.4s steps(1, end) both; }
+  .ring {
+    position: absolute; inset: 14%; border-radius: 50%; border: 2px solid rgba(34, 197, 94, 0.55);
+    opacity: 0; animation: ring 3.2s ease-out 3 both;
+  }
+  .r2 { animation-delay: 0.9s; }
+  .r3 { animation-delay: 1.8s; }
+  .click-ring {
+    position: absolute; width: var(--size); height: var(--size); border-radius: 50%;
+    border: 2px solid rgba(34, 197, 94, 0.7); pointer-events: none;
+    transform: translate(-50%, -50%) scale(0); animation: click-ring 1.2s ease-out forwards;
+  }
+  @keyframes hop-intro { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-30px) rotate(-5deg); } 75% { transform: translateY(0) scale(1.07, 0.93); } }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18, 1.3); } }
+  @keyframes buzz { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-5px, 3px); } 45% { transform: translate(3px, -4px); } 70% { transform: translate(-3px, -2px); } }
+  @keyframes flick { 0% { stroke-dashoffset: 1; opacity: 1; } 35%, 60% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+  @keyframes fly-eaten { 0% { opacity: 1; } 10% { opacity: 0; } 85% { opacity: 1; } }
+  @keyframes ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2); opacity: 0; } }
+  @keyframes click-ring { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; max-width: 900px; color: var(--muted); font-size: 1.05rem; }
+  .about p:first-child { color: var(--text); font-size: 1.2rem; grid-column: 1 / -1; }
+  .learning { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1.8rem; }
+  .learning-label { font-weight: 600; font-size: 0.92rem; color: var(--lily); }
+  .learning .tags { margin-top: 0; }
+
+  /* PROJECTS */
+  .project-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+  .filters { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .project-arrows { display: flex; gap: 0.5rem; flex-shrink: 0; }
+  .project-arrow {
+    width: 2.5rem; height: 2.5rem; border: 1px solid var(--edge); border-radius: 50%;
+    background: var(--water); color: var(--text); cursor: pointer; font: 700 1.1rem var(--body);
+  }
+  .project-arrow:hover { border-color: var(--lily); color: var(--lily); }
+  .chip-btn {
+    background: var(--water); color: var(--text); border: 1px solid var(--edge); border-radius: 999px;
+    padding: 0.45rem 1.1rem; font: 600 0.9rem var(--body); cursor: pointer; transition: background 0.2s, border-color 0.2s;
+  }
+  .chip-btn:hover { border-color: var(--lily); }
+  .chip-btn[aria-pressed="true"] { background: var(--lily); color: #04210f; border-color: var(--lily); }
+
+  .project-scroller {
+    overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0.15rem 1rem;
+    scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--lily) var(--water);
+  }
+  .project-scroller::-webkit-scrollbar { height: 8px; }
+  .project-scroller::-webkit-scrollbar-track { background: var(--water); border-radius: 999px; }
+  .project-scroller::-webkit-scrollbar-thumb { background: var(--lily); border-radius: 999px; }
+  .project-grid {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 360px);
+    gap: 1rem; width: max-content;
+  }
+  .project-grid li { scroll-snap-align: start; }
+  .project-grid li.featured { grid-column: auto; }
+  .project {
+    width: 100%; height: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit;
+    display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem;
+    background: var(--water); border: 1px solid var(--edge); border-radius: 14px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project:hover { border-color: var(--lily); transform: translateY(-3px); }
+  .featured .project { border-color: rgba(34, 197, 94, 0.5); background: linear-gradient(160deg, #143029, var(--water) 60%); }
+  .image-frame {
+    position: relative; display: block; width: 100%; overflow: hidden;
+    border: 1px solid var(--edge); border-radius: 10px; background: #0a1614;
+  }
+  .image-frame[hidden] { display: none; }
+  .image-frame.is-loading {
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(100deg, #102720 25%, #1b3d32 45%, #102720 65%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  }
+  .image-frame.is-loading img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .project-img { display: block; width: 100%; height: auto; object-fit: contain; }
+  @keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+  .project-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+  .project-title { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+  .featured .project-title { font-size: 1.5rem; }
+  .featured-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lily); }
+  .project-summary { color: var(--muted); flex: 1; }
+
+  .status { font-size: 0.74rem; font-weight: 700; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--edge); color: var(--muted); }
+  .status.live { color: #86efac; border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.1); }
+  .status.in-progress { color: #fde68a; border-color: rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.08); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .tag { font-size: 0.82rem; padding: 0.15rem 0.65rem; border-radius: 999px; border: 1px solid var(--edge); color: var(--muted); }
+
+  /* SKILLS */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+  .skill-group h3 { margin-bottom: 0.2rem; color: var(--lily); }
+  .skill-note { color: var(--muted); font-size: 0.92rem; }
+  /* JOURNEY */
+  .journey { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+  .journey.single { grid-template-columns: 1fr; max-width: 640px; }
+  .journey h3 { margin-bottom: 1.2rem; }
+  .journey-activities { margin-top: 3rem; }
+  .journey-activities h3 { margin-bottom: 1.2rem; }
+  .timeline { border-left: 2px solid var(--edge); padding-left: 1.4rem; display: grid; gap: 1.6rem; }
+  .timeline li { position: relative; display: flex; flex-direction: column; }
+  .timeline li::before {
+    content: ""; position: absolute; left: calc(-1.4rem - 7px); top: 0.4rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--lily); box-shadow: 0 0 0 4px var(--pond);
+  }
+  .when { color: var(--lily); font-weight: 600; font-size: 0.9rem; }
+  .where { color: var(--muted); }
+  .timeline p { color: var(--muted); margin-top: 0.2rem; }
+  .certs { display: grid; gap: 1.1rem; }
+  .certs li { display: flex; flex-direction: column; padding-left: 1rem; border-left: 3px solid var(--lily); }
+  .certs a { text-decoration: none; }
+  .certs a:hover { color: var(--lily); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* TESTIMONIALS */
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .quote { padding: 1.4rem; background: var(--water); border: 1px solid var(--edge); border-left: 3px solid var(--lily); border-radius: 14px; }
+  .quote blockquote { font-size: 1.05rem; }
+  .quote figcaption { display: flex; flex-direction: column; margin-top: 0.9rem; font-size: 0.9rem; }
+  .quote figcaption span { color: var(--muted); }
+
+  /* CONTACT */
+  .contact { text-align: center; padding-bottom: 4rem; }
+  .contact > p { color: var(--muted); max-width: 48ch; margin-inline: auto; }
+  .mail { display: inline-block; margin: 1.2rem 0; font: 700 clamp(1.3rem, 4vw, 2rem) var(--display); color: var(--lily); text-decoration: none; overflow-wrap: anywhere; }
+  .mail:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .social { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; }
+  .social a { color: var(--text); font-weight: 600; }
+  .social a:hover { color: var(--lily); }
+
+  .form { display: grid; gap: 1rem; max-width: 560px; margin: 1.5rem auto 0; text-align: left; }
+  .form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form label { display: grid; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+  .form input, .form textarea {
+    font: 400 1rem var(--body); color: var(--text); background: var(--water);
+    border: 1px solid var(--edge); border-radius: 10px; padding: 0.65rem 0.85rem; resize: vertical;
+  }
+  .form input:focus, .form textarea:focus { border-color: var(--lily); outline: none; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+  .form .btn { justify-self: start; }
+  .form-status { min-height: 1.5em; color: var(--muted); font-size: 0.92rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  footer { padding: 2rem 0; text-align: center; color: var(--muted); border-top: 1px solid var(--edge); font-size: 0.9rem; }
+
+  /* BACK TO TOP */
+  .to-top {
+    position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 30;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--lily); color: #04210f; font-size: 1.4rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); transition: transform 0.2s, background 0.2s;
+  }
+  .to-top:hover { background: #4ade80; transform: translateY(-3px); }
+
+  /* DIALOG */
+  dialog {
+    margin: auto; width: min(560px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto;
+    padding: 1.8rem; border-radius: 16px;
+    background: var(--water); color: var(--text); border: 1px solid var(--lily);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+  dialog h3 { font-size: 1.5rem; margin-bottom: 0.3rem; padding-right: 2rem; }
+  dialog p { color: var(--muted); }
+  .dlg-image-frame { margin-bottom: 1rem; }
+  .dlg-img { display: block; width: 100%; height: auto; object-fit: contain; }
+  .dlg-status { font-size: 0.85rem; font-weight: 600; color: var(--lily); margin-bottom: 0.8rem; }
+  .dlg-section { margin-top: 1rem; }
+  .dlg-section h4 { font-family: var(--display); font-size: 0.95rem; color: var(--text); margin-bottom: 0.15rem; }
+  .dlg-close { position: absolute; top: 0.6rem; right: 0.9rem; background: none; border: 0; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; text-align: center; min-height: auto; }
+    .hero .actions { justify-content: center; }
+    .pond { order: -1; width: min(240px, 60%); }
+    .about, .journey { grid-template-columns: 1fr; gap: 1.5rem; }
+    .titlebar { position: static; }
+    .titlebar nav { flex: 1 1 100%; margin-left: 0; gap: 0.9rem; }
+    .brand span { display: none; }
+    .project-grid li.featured { grid-column: auto; }
+    .form .row { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .lid { transform: scaleY(0) !important; }
+  }
+</style>
